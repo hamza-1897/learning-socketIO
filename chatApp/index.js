@@ -4,14 +4,14 @@ const app = express();
 const path = require('path')
 const server = http.createServer(app);
 const {Server}  = require('socket.io')
-app.use(express.static(path.resolve('./public')));
+app.use(express.static(path.resolve('./chatApp/public')));
 
 const io = new Server (server);
 
 io.on('connection',(socket)=>{
 
     socket.on('user-message',(Umsg)=>{
-        io.emit('server-message',Umsg);
+        socket.broadcast.emit('server-message',Umsg);
         console.log("Message received:", Umsg);
     })
     console.log("User connected", socket.id)
@@ -24,7 +24,7 @@ io.on('connection',(socket)=>{
 
 
 app.get('/',(req,res)=>{
-    return res.sendFile('/public/index.html')
+    return res.sendFile(path.resolve('./public/index.html'))
 })
 
 
